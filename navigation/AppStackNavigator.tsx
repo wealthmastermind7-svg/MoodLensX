@@ -7,13 +7,28 @@ import { HeaderTitle } from "@/components/HeaderTitle";
 import { useTheme } from "@/hooks/useTheme";
 import { getCommonScreenOptions } from "@/navigation/screenOptions";
 
+type MoodType = "joy" | "calm" | "focus" | "stress" | "unknown";
+
+interface CalendarEvent {
+  id: string;
+  title: string;
+  startTime: string;
+  endTime: string;
+  description: string;
+  mood: MoodType;
+  moodScore: number;
+}
+
 export type AppStackParamList = {
   Home: undefined;
-  Timeline: undefined;
+  Timeline: {
+    events?: CalendarEvent[];
+    isConnected?: boolean;
+  } | undefined;
   EventDetail: {
     eventId: string;
     title: string;
-    mood: "joy" | "calm" | "focus" | "stress" | "unknown";
+    mood: MoodType;
     moodScore: number;
     startTime: string;
     endTime: string;

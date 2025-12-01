@@ -1,10 +1,11 @@
-import React, { useState, useCallback } from "react";
+import React, { useState, useCallback, useEffect } from "react";
 import {
   View,
   StyleSheet,
   Dimensions,
   ScrollView,
   Pressable,
+  ActivityIndicator,
 } from "react-native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -27,6 +28,12 @@ const { width, height } = Dimensions.get("window");
 
 type TimelineScreenProps = {
   navigation: NativeStackNavigationProp<AppStackParamList, "Timeline">;
+  route: {
+    params?: {
+      events?: CalendarEvent[];
+      isConnected?: boolean;
+    };
+  };
 };
 
 type MoodType = "joy" | "calm" | "focus" | "stress" | "unknown";
@@ -109,11 +116,15 @@ const MOCK_EVENTS: CalendarEvent[] = [
 
 const AnimatedScrollView = Animated.createAnimatedComponent(ScrollView);
 
-export default function TimelineScreen({ navigation }: TimelineScreenProps) {
+export default function TimelineScreen({ navigation, route }: TimelineScreenProps) {
   const insets = useSafeAreaInsets();
   const headerHeight = useHeaderHeight();
   const scrollX = useSharedValue(0);
   const [selectedMood, setSelectedMood] = useState<MoodType | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+
+  const events = route.params?.events || MOCK_EVENTS;
+  const isConnected = route.params?.isConnected || false;
 
   const scrollHandler = useAnimatedScrollHandler({
     onScroll: (event) => {
@@ -122,8 +133,8 @@ export default function TimelineScreen({ navigation }: TimelineScreenProps) {
   });
 
   const filteredEvents = selectedMood
-    ? MOCK_EVENTS.filter((e) => e.mood === selectedMood)
-    : MOCK_EVENTS;
+    ? events.filter((e) => e.mood === selectedMood)
+    : events;
 
   const handleEventPress = useCallback(
     (event: CalendarEvent) => {
@@ -192,6 +203,11 @@ export default function TimelineScreen({ navigation }: TimelineScreenProps) {
             <ThemedText style={styles.eventCountText}>
               {filteredEvents.length} events
             </ThemedText>
+            {!isConnected && (
+              <View style={styles.demoTag}>
+                <ThemedText style={styles.demoTagText}>Demo</ThemedText>
+              </View>
+            )}
           </View>
         </View>
 
@@ -219,28 +235,44 @@ export default function TimelineScreen({ navigation }: TimelineScreenProps) {
           </ScrollView>
         </View>
 
-        <AnimatedScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={[
-            styles.timelineContent,
-            { paddingBottom: insets.bottom + Spacing.xl },
-          ]}
-          onScroll={scrollHandler}
-          scrollEventThrottle={16}
-          decelerationRate="fast"
-          snapToInterval={width * 0.75 + Spacing.lg}
-        >
-          {filteredEvents.map((event, index) => (
-            <MoodBlock
-              key={event.id}
-              event={event}
-              index={index}
-              scrollX={scrollX}
-              onPress={() => handleEventPress(event)}
-            />
-          ))}
-        </AnimatedScrollView>
+        {isLoading ? (
+          <View style={styles.loadingContainer}>
+            <ActivityIndicator size="large" color={Colors.dark.link} />
+            <ThemedText style={styles.loadingText}>
+              Analyzing your events...
+            </ThemedText>
+          </View>
+        ) : filteredEvents.length === 0 ? (
+          <View style={styles.emptyContainer}>
+            <Feather name="calendar" size={48} color={Colors.dark.link} />
+            <ThemedText style={styles.emptyText}>
+              No events for this filter
+            </ThemedText>
+          </View>
+        ) : (
+          <AnimatedScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={[
+              styles.timelineContent,
+              { paddingBottom: insets.bottom + Spacing.xl },
+            ]}
+            onScroll={scrollHandler}
+            scrollEventThrottle={16}
+            decelerationRate="fast"
+            snapToInterval={width * 0.75 + Spacing.lg}
+          >
+            {filteredEvents.map((event, index) => (
+              <MoodBlock
+                key={event.id}
+                event={event}
+                index={index}
+                scrollX={scrollX}
+                onPress={() => handleEventPress(event)}
+              />
+            ))}
+          </AnimatedScrollView>
+        )}
       </View>
     </View>
   );
@@ -305,6 +337,18 @@ const styles = StyleSheet.create({
     color: Colors.dark.accent,
     opacity: 0.8,
   },
+  demoTag: {
+    backgroundColor: "rgba(125, 46, 255, 0.2)",
+    paddingHorizontal: Spacing.sm,
+    paddingVertical: 2,
+    borderRadius: BorderRadius.xs,
+    marginLeft: Spacing.sm,
+  },
+  demoTagText: {
+    fontSize: 10,
+    fontWeight: "600",
+    color: Colors.dark.link,
+  },
   filterContainer: {
     marginBottom: Spacing.xl,
   },
@@ -325,5 +369,27 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.xl,
     paddingTop: Spacing.lg,
     gap: Spacing.lg,
+  },
+  loadingContainer: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    gap: Spacing.lg,
+  },
+  loadingText: {
+    fontSize: 14,
+    color: Colors.dark.text,
+    opacity: 0.7,
+  },
+  emptyContainer: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    gap: Spacing.lg,
+  },
+  emptyText: {
+    fontSize: 16,
+    color: Colors.dark.text,
+    opacity: 0.7,
   },
 });
