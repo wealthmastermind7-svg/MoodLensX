@@ -1,0 +1,207 @@
+Here is your full cinematic Expo monorepo generator prompt for MoodLensX, matching all your other premium prompts and fully ready to copy-paste into Replit.
+
+🎬 CINEMATIC EXPO MONOREPO GENERATOR PROMPT — MoodLensX
+
+You are a Replit Monorepo Generator.
+Produce a premium, 60fps cinematic Expo monorepo named MoodLensX.
+
+📁 1. Monorepo Structure (pnpm workspaces)
+
+Create this folder tree:
+
+/apps/mobile
+/packages/ui
+/packages/calendar
+pnpm-workspace.yaml
+turbo.json
+
+
+Use:
+
+pnpm
+
+Expo SDK 51+
+
+Expo Router
+
+React Native Reanimated 3
+
+NativeWind
+
+TypeScript
+
+🌌 2. CINEMATIC DESIGN SYSTEM
+Atmosphere
+
+Super-dark aurora base: #00010F
+
+Neon purple: #7D2EFF
+
+Mint-turquoise glow: #00FFE0
+
+Soft noise film grain layer
+
+Floating “mood orbs” drifting slowly across the UI
+
+Typography
+
+Space Grotesk Black, oversized
+
+Emotion blocks use ExtraBold for mood tags
+
+Motion + Effects
+
+All animations MUST run 60fps using Reanimated 3:
+
+✔ Soft parallax on timeline cards
+✔ Glow orbs drifting in multi-layer depth
+✔ Mood blocks popping with z-depth
+✔ Expansion animation with Gaussian blur
+✔ Shimmer gradient passing over mood blocks
+✔ Neon rim lights on focused event
+
+Media (expo-av)
+
+Press-and-hold on any event → play “emotion reel”:
+a short looping clip or morphing neon visualization representing the emotion.
+
+🧩 3. CORE FEATURES
+A. Fetch Events
+
+Use Google Calendar API (free):
+
+getEventsForDate(date)
+→ title, description, start, end, location
+
+B. Sentiment Analysis
+
+Use OpenAI free-tier embeddings + cosine sentiment logic:
+
+analyzeEventSentiment(text)
+→ mood: ["joy","calm","focus","stress","unknown"]
+→ score: -1 to 1
+
+C. Timeline Rendering
+
+Each event becomes a glowing “mood block”, with:
+
+mood color
+
+neon rim light
+
+soft expanding glow
+
+parallax hover tilt
+
+D. Expansion Mode
+
+Tap → cinematic expansion:
+
+blur background
+
+scale-up neon block
+
+reveal full details
+
+show emotion reel (expo-av)
+
+📦 4. PACKAGES
+/packages/ui — Cinematic Components
+
+Include:
+
+MoodOrb (floating animated neon spheres)
+
+MoodBlock (event card with glow + depth)
+
+TimelineRail (horizontal timeline scroll with parallax)
+
+ReelModal (expo-av reel viewer)
+
+NeonHeading
+
+AuroraGradient
+
+BlurBackdrop
+
+All built with:
+
+NativeWind
+
+Reanimated 3
+
+60fps interactions
+
+/packages/calendar — API & Mood Engine
+
+Include:
+
+Google Calendar Wrapper
+getEventsForDate(date)
+getEventDetails(id)
+
+Sentiment Classifier
+classifyMoodWithEmbeddings(text)
+→ mood, intensity, embeddingVector
+
+Mood Mapping
+{
+  joy:      "#FCD34D",
+  calm:     "#3B82F6",
+  focus:    "#10B981",
+  stress:   "#EF4444",
+  unknown:  "#7D2EFF"
+}
+
+📱 5. REQUIRED SCREENS
+Home Screen
+
+Giant neon “MoodLensX” title
+
+Animated aurora background
+
+Floating mood orbs drifting behind the UI
+
+Button: “View Today’s Mood Timeline”
+
+Mood Timeline Screen
+
+Horizontal 60fps timeline
+
+Each event shown as mood block
+
+Scroll has depth parallax
+
+Mood blocks shine with neon glows
+
+Press-and-hold → shimmer + haptic
+
+Event Expansion Screen
+
+Slide-up with blur
+
+Title + mood tag
+
+expo-av “emotion reel” preview
+
+Mood intensity bar
+
+Aurora gradient border
+
+🧪 6. OUTPUT REQUIRED
+
+Your generation must include:
+
+✔ Full monorepo folder structure
+✔ package.json for root + workspaces
+✔ pnpm-workspace.yaml
+✔ turbo.json
+✔ Google Calendar wrapper
+✔ OpenAI embeddings sentiment demo
+✔ Cinematic Mood Timeline screen
+✔ Event Expansion screen
+✔ Shared UI component library
+
+Everything must run in Expo Go on Replit without additional configuration.
+
+🚀 END OF PROMPT — Generate MoodLensX Now
