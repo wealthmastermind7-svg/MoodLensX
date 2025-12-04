@@ -3,14 +3,17 @@
     "name": "MoodLensX",
     "slug": "moodlensx",
     "version": "1.0.0",
+    "description": "Experience your calendar through the lens of emotion. MoodLensX visualizes your daily events as beautiful mood-based cards with AI sentiment analysis.",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "moodlensx",
     "userInterfaceStyle": "dark",
     "newArchEnabled": true,
+    "privacy": "private",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.moodlensx.app"
+      "bundleIdentifier": "com.moodlensx.app",
+      "buildNumber": "1"
     },
     "android": {
       "adaptiveIcon": {
@@ -21,7 +24,8 @@
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
-      "package": "com.moodlensx.app"
+      "package": "com.moodlensx.app",
+      "versionCode": 1
     },
     "web": {
       "output": "single",

@@ -131,6 +131,7 @@ export default function HomeScreen({ navigation }: HomeScreenProps) {
         const events = await fetchCalendarEvents(accessToken);
         navigation.navigate("Timeline", { events, isConnected: true });
       } catch (error) {
+        Alert.alert("Error", "Unable to fetch calendar events. Showing demo events instead.");
         navigation.navigate("Timeline", { isConnected: false });
       }
     } else {
@@ -142,19 +143,17 @@ export default function HomeScreen({ navigation }: HomeScreenProps) {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     
     if (!GOOGLE_CLIENT_ID) {
-      if (Platform.OS === "web") {
-        Alert.alert(
-          "Setup Required",
-          "To connect your Google Calendar, a Google OAuth Client ID is needed. For now, enjoy the demo with sample events!"
-        );
-      }
+      Alert.alert(
+        "Setup Required",
+        "To connect your Google Calendar, a Google OAuth Client ID is needed. For now, enjoy the demo with sample events!"
+      );
       return;
     }
 
     try {
       await promptAsync();
     } catch (error) {
-      console.error("Auth error:", error);
+      Alert.alert("Connection Error", "Unable to connect to Google Calendar. Please try again.");
     }
   };
 
@@ -293,6 +292,9 @@ async function fetchCalendarEvents(accessToken: string) {
   );
 
   if (!response.ok) {
+    if (response.status === 401) {
+      throw new Error("Calendar connection expired. Please reconnect.");
+    }
     throw new Error("Failed to fetch calendar events");
   }
 
